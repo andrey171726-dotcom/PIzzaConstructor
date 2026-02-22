@@ -35,10 +35,10 @@ namespace PIzzaConstructor
         public static Ingredient BBQSauce = new Ingredient("Соус Барбекю", 50);
 
         public static List<Ingredient> AllIngredients = new List<Ingredient>
-    {
+        {
         Cheese, Tomato, Pepperoni, Ham, Mushrooms, Chicken,
         Pineapple, Bacon, Onion, Olives, Corn, BBQSauce
-    };
+        };
 
         public static Base Classic = new Base("Классическая", 200);
         public static Base Thin = new Base("Тонкая", 220);
@@ -70,7 +70,7 @@ namespace PIzzaConstructor
         };
 
         public static List<Pizza> ReadyPizza = new List<Pizza>
-    {
+        {
          new Pizza("Маргарита", Classic, new List<PizzaIngredient>
         {
             new PizzaIngredient { Ingredient = Tomato, Quantity = 1 },
@@ -114,7 +114,7 @@ namespace PIzzaConstructor
         {
 
         })
-    };
-
+        };
+        public static List<Order> Orders = new List<Order>();
     }
 }

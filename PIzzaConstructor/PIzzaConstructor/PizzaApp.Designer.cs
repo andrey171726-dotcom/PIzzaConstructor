@@ -33,11 +33,12 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.button3 = new System.Windows.Forms.Button();
             this.MainMenu = new System.Windows.Forms.Button();
+            this.button2 = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
             this.sum = new System.Windows.Forms.Label();
             this.basket = new System.Windows.Forms.ListBox();
             this.order = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
+            this.button4 = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
             this.splitContainer1.Panel2.SuspendLayout();
@@ -61,6 +62,7 @@
             // splitContainer1.Panel2
             // 
             this.splitContainer1.Panel2.BackColor = System.Drawing.Color.Bisque;
+            this.splitContainer1.Panel2.Controls.Add(this.button4);
             this.splitContainer1.Panel2.Controls.Add(this.button2);
             this.splitContainer1.Panel2.Controls.Add(this.button1);
             this.splitContainer1.Panel2.Controls.Add(this.sum);
@@ -109,12 +111,23 @@
             this.MainMenu.UseVisualStyleBackColor = false;
             this.MainMenu.Click += new System.EventHandler(this.MainMenu_Click);
             // 
+            // button2
+            // 
+            this.button2.BackColor = System.Drawing.Color.DarkOrange;
+            this.button2.Location = new System.Drawing.Point(114, 541);
+            this.button2.Name = "button2";
+            this.button2.Size = new System.Drawing.Size(108, 35);
+            this.button2.TabIndex = 4;
+            this.button2.Text = "Очистить корзину";
+            this.button2.UseVisualStyleBackColor = false;
+            this.button2.Click += new System.EventHandler(this.button2_Click);
+            // 
             // button1
             // 
             this.button1.BackColor = System.Drawing.Color.DarkOrange;
             this.button1.Location = new System.Drawing.Point(6, 541);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(217, 35);
+            this.button1.Size = new System.Drawing.Size(106, 35);
             this.button1.TabIndex = 3;
             this.button1.Text = "Удалить";
             this.button1.UseVisualStyleBackColor = false;
@@ -155,16 +168,16 @@
             this.order.UseVisualStyleBackColor = false;
             this.order.Click += new System.EventHandler(this.order_Click);
             // 
-            // button2
+            // button4
             // 
-            this.button2.BackColor = System.Drawing.Color.DarkOrange;
-            this.button2.Location = new System.Drawing.Point(9, 582);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(213, 45);
-            this.button2.TabIndex = 4;
-            this.button2.Text = "Очистить корзину";
-            this.button2.UseVisualStyleBackColor = false;
-            this.button2.Click += new System.EventHandler(this.button2_Click);
+            this.button4.BackColor = System.Drawing.Color.DarkOrange;
+            this.button4.Location = new System.Drawing.Point(9, 582);
+            this.button4.Name = "button4";
+            this.button4.Size = new System.Drawing.Size(210, 46);
+            this.button4.TabIndex = 5;
+            this.button4.Text = "Список Заказов";
+            this.button4.UseVisualStyleBackColor = false;
+            this.button4.Click += new System.EventHandler(this.button4_Click);
             // 
             // PizzaApp
             // 
@@ -196,6 +209,7 @@
         private System.Windows.Forms.Button MainMenu;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button button2;
+        private System.Windows.Forms.Button button4;
     }
 }
 

@@ -13,13 +13,18 @@ namespace PIzzaConstructor
     public partial class PizzaApp : Form
     {
         private int numberOrder = 0;
-        private List<Pizza> BasketPizzas = new List<Pizza> { };
+        private List<OrderItem> BasketItems = new List<OrderItem>();
 
         private decimal TotalPrice = 0;
         public void AddPizzaBasket(Pizza pizza)
         {
-            BasketPizzas.Add(pizza);
-            basket.Items.Add(pizza);
+            var item = new OrderItem
+            {
+                Pizza = pizza
+            };
+
+            BasketItems.Add(item);
+            basket.Items.Add(item);
             UpdateSum();
         }
         private void LoadPizzaCard()
@@ -35,7 +40,7 @@ namespace PIzzaConstructor
 
         private void UpdateSum()
         {
-            TotalPrice = BasketPizzas.Sum(p => p.Price);
+            TotalPrice = BasketItems.Sum(i => i.Price);
             sum.Text = $"Сумма: {TotalPrice}₽";
         }
 
@@ -113,41 +118,43 @@ namespace PIzzaConstructor
 
         private void order_Click(object sender, EventArgs e)
         {
-            StringBuilder sb = new StringBuilder();
-            if (BasketPizzas.Count == 0)
+            if (!BasketItems.Any())
             {
                 MessageBox.Show("Корзина пуста!");
                 return;
             }
-            numberOrder++;
-            string TimeOrder = DateTime.Now.ToString("HH:mm:ss");
-            sb.AppendLine($"Ваш заказ №{numberOrder}");
-            sb.AppendLine($"Время заказ:{TimeOrder}");
-            sb.AppendLine("-----------------------------");
-            foreach (var pizza in BasketPizzas)
-            {
-                string ingredientsText = pizza.Ingredients.Count == 0
-                ? "Без ингредиентов"
-                : string.Join(", ", pizza.Ingredients.Select(i => $"{i.Ingredient.Name} x{i.Quantity}"));
-                sb.AppendLine($"{pizza.Name}:{ingredientsText} - {pizza.Price}₽");
-            }
-            sb.AppendLine("-----------------------------");
-            sb.AppendLine($"Итого: {BasketPizzas.Sum(p => p.Price)}₽");
-            sb.AppendLine();
-            sb.AppendLine("Пицца готовится 🍕");
-            MessageBox.Show(sb.ToString(), "Оформление заказа");
 
-            BasketPizzas.Clear();
+            Order order = new Order
+            {
+                Items = BasketItems.ToList()
+            };
+
+            DataBase.Orders.Add(order);
+
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine($"Заказ №{order.Id}");
+            sb.AppendLine($"Время: {order.CreatedAt}");
+            sb.AppendLine("----------------");
+
+            foreach (var item in order.Items)
+                sb.AppendLine(item.ToString());
+
+            sb.AppendLine("----------------");
+            sb.AppendLine($"Итого: {order.TotalPrice}₽");
+
+            MessageBox.Show(sb.ToString());
+
+            BasketItems.Clear();
             basket.Items.Clear();
             UpdateSum();
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            if (basket.SelectedItem != null && basket.SelectedItem is Pizza selectedPizza)
+            if (basket.SelectedItem != null && basket.SelectedItem is OrderItem selectedPizza)
             {
                 basket.Items.Remove(basket.SelectedItem);
-                BasketPizzas.Remove(selectedPizza);
+                BasketItems.Remove(selectedPizza);
                 UpdateSum();
             }
             else
@@ -171,9 +178,55 @@ namespace PIzzaConstructor
         private void button2_Click(object sender, EventArgs e)
         {
             basket.Items.Clear();
-            BasketPizzas.Clear();
+            BasketItems.Clear();
             UpdateSum();
             sum.Text = "";
+        }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            if (!DataBase.Orders.Any())
+            {
+                MessageBox.Show("Заказов пока нет");
+                return;
+            }
+
+            StringBuilder sb = new StringBuilder();
+
+            foreach (var order in DataBase.Orders)
+            {
+                sb.AppendLine($"Заказ: {order.Id}");
+                sb.AppendLine($"Время создания: {order.CreatedAt}");
+
+                if (order.ScheduledTime.HasValue)
+                    sb.AppendLine($"Отложен до: {order.ScheduledTime.Value}");
+
+                sb.AppendLine("Пиццы:");
+
+                foreach (var item in order.Items)
+                {
+                    if (item.Pizza is Pizza classic)
+                    {
+                        string ingredients = classic.Ingredients.Count == 0
+                            ? "Без ингредиентов"
+                            : string.Join(", ", classic.Ingredients.Select(i => $"{i.Ingredient.Name} x{i.Quantity}"));
+
+                        sb.AppendLine($"  • {classic.Name} [{ingredients}] — {item.Price}₽");
+                    }
+                    else if (item.Pizza is CombinedPizza combo)
+                    {
+                        sb.AppendLine($"  • {combo.Name} (Комбинированная):");
+                        sb.AppendLine($"      - Левая половина: {combo.LeftHalf.Name} — {combo.LeftHalf.CalculatePrice()}₽");
+                        sb.AppendLine($"      - Правая половина: {combo.RightHalf.Name} — {combo.RightHalf.CalculatePrice()}₽");
+                        sb.AppendLine($"      Итого: {item.Price}₽");
+                    }
+                }
+
+                sb.AppendLine($"Сумма заказа: {order.TotalPrice}₽");
+                sb.AppendLine(new string('-', 40));
+            }
+
+            MessageBox.Show(sb.ToString(), "Все заказы");
         }
     }
 }

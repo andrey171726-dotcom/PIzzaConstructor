@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 namespace PIzzaConstructor
 {
-    public class Pizza
+    public class Pizza : PizzaBase, IPriced
     {
         public Guid Id { get; private set; }
         public string Name { get; set; }
@@ -15,39 +16,9 @@ namespace PIzzaConstructor
         public PizzaSize Size { get; set; } = PizzaSize.Маленькая;
         public List<PizzaIngredient> Ingredients { get; set; }
 
-        public decimal Price
-        {
-            get
-            {
-                decimal SizeMulti;
+        public decimal Price => CalculatePrice(); 
 
-                switch (Size)
-                {
-                    case PizzaSize.Маленькая:
-                        SizeMulti = 1m;
-                        break;
-
-                    case PizzaSize.Средняя:
-                        SizeMulti = 1.3m;
-                        break;
-
-                    case PizzaSize.Большая:
-                        SizeMulti = 1.6m;
-                        break;
-
-                    default:
-                        SizeMulti = 1m;
-                        break;
-                }
-                return (Base.Price +
-                Ingredients.Sum(i => i.TotalPrice) +
-                (Border?.Price ?? 0)) * SizeMulti;
-            }
-            
-        }
-            
-
-        public Pizza(string name, Base bas, List<PizzaIngredient> ingredient, Border border = null) 
+        public Pizza(string name, Base bas, List<PizzaIngredient> ingredient, Border border = null) : base(name)
         {
             Id = Guid.NewGuid();
             Name = name;
@@ -55,7 +26,7 @@ namespace PIzzaConstructor
             Ingredients = ingredient;
             Border = border;
         }
-        public Pizza(Pizza pizzaToCopy)
+        public Pizza(Pizza pizzaToCopy) : base(pizzaToCopy.Name)
         {
             Id = Guid.NewGuid();
             Name = pizzaToCopy.Name;
@@ -70,6 +41,22 @@ namespace PIzzaConstructor
                 ? "Без ингредиентов"
                 : string.Join(", ", Ingredients.Select(i => $"{i.Ingredient.Name} x{i.Quantity}"));
             return $"{Name} [{ingredientsList}] - {Price}₽";
+        }
+        public override decimal CalculatePrice()
+        {
+            decimal sizeMulti;
+
+            switch (Size)
+            {
+                case PizzaSize.Маленькая: sizeMulti = 1m; break;
+                case PizzaSize.Средняя: sizeMulti = 1.3m; break;
+                case PizzaSize.Большая: sizeMulti = 1.6m; break;
+                default: sizeMulti = 1m; break;
+            }
+
+            return (Base.Price +
+                    Ingredients.Sum(i => i.TotalPrice) +
+                    (Border?.Price ?? 0)) * sizeMulti;
         }
     }
 }

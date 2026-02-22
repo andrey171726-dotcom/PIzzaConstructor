@@ -54,6 +54,7 @@
     </Compile>
     <Compile Include="Base.cs" />
     <Compile Include="Border.cs" />
+    <Compile Include="CombinedPizza.cs" />
     <Compile Include="DataBase.cs" />
     <Compile Include="IngredientsPanel.cs">
       <SubType>UserControl</SubType>
@@ -61,6 +62,9 @@
     <Compile Include="IngredientsPanel.Designer.cs">
       <DependentUpon>IngredientsPanel.cs</DependentUpon>
     </Compile>
+    <Compile Include="IPriced.cs" />
+    <Compile Include="Order.cs" />
+    <Compile Include="OrderItem.cs" />
     <Compile Include="PizzaApp.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -69,6 +73,7 @@
     </Compile>
     <Compile Include="Ingredient.cs" />
     <Compile Include="Pizza.cs" />
+    <Compile Include="PizzaBase.cs" />
     <Compile Include="PizzaBuilder.cs">
       <SubType>Form</SubType>
     </Compile>
